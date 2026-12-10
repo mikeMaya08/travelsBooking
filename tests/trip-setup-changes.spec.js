@@ -16,6 +16,8 @@ test.describe('Changing trip setup while planning', () => {
 
     // Changing the destination discards items from the previous city.
     await planner.setDestination('Cancun');
+    // The deployed app applies setup changes only after clicking "Search".
+    await planner.submitTripSetup();
     await expect(planner.itinerary).toContainText('Cancun');
     await expect(planner.emptyTripMessage).toBeVisible();
     await expect(planner.itineraryItem('Hotel Casa Reforma')).toHaveCount(0);

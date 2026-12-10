@@ -15,6 +15,10 @@ export class TripPlannerPage {
     this.expiryInput = page.getByLabel('Expiry');
     this.cvcInput = page.getByLabel('CVC');
     this.payButton = page.getByRole('button', { name: /^Pay/ });
+    this.backToTripButton = page.getByRole('button', { name: /Back to trip/ });
+    // Inline validation messages (rendered with role="alert").
+    this.nameError = page.getByRole('alert').filter({ hasText: 'Enter your full name' });
+    this.emailError = page.getByRole('alert').filter({ hasText: 'Invalid email' });
 
     // Confirmation
     this.confirmation = page.getByRole('status');
@@ -29,6 +33,36 @@ export class TripPlannerPage {
     this.searchInput = page.getByLabel('Search');
     this.noResultsMessage = page.getByText('No results for your search.');
     this.catalogCards = page.getByRole('article');
+    this.cardTitles = page.getByRole('article').getByRole('heading', { level: 3 });
+    this.sortSelect = page.getByLabel('Sort by');
+
+    // Itinerary states
+    this.emptyTripMessage = page.getByText('Nothing added yet.');
+    this.planAnotherTripButton = page.getByRole('button', { name: 'Plan another trip' });
+  }
+
+  async sortBy(optionLabel) {
+    await this.sortSelect.selectOption({ label: optionLabel });
+  }
+
+  // "Add" button of a catalog card (disabled once the item is in the trip).
+  addButton(itemName) {
+    return this.itemCard(itemName).getByRole('button', { name: /^Add\b/ });
+  }
+
+  // Itinerary block for a given day of the trip (only rendered when the day has items).
+  dayGroup(day) {
+    return this.itinerary.locator('.day').filter({
+      has: this.page.getByRole('heading', { name: `Day ${day}`, exact: true }),
+    });
+  }
+
+  async moveToDay(itemName, day) {
+    await this.itinerary.getByLabel(`Day for ${itemName}`).selectOption({ label: `Day ${day}` });
+  }
+
+  async removeItem(itemName) {
+    await this.itinerary.getByRole('button', { name: `Remove ${itemName}` }).click();
   }
 
   async setTravelers(count) {

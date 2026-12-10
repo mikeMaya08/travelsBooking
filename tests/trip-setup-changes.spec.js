@@ -49,6 +49,7 @@ test.describe('Changing trip setup while planning', () => {
     await expect(planner.tripTotal).toHaveText('$355');
 
     await planner.setTravelers(4);
+    await planner.submitTripSetup();
     await expect(planner.itinerary).toContainText('4 travelers');
     await expect(planner.itineraryItem('Hotel Casa Reforma')).toContainText('$210');
     await expect(planner.itineraryItem('Flight MTY → MEX')).toContainText('$580');

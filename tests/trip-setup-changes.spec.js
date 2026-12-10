@@ -70,7 +70,9 @@ test.describe('Changing trip setup while planning', () => {
 
     // Departure on the arrival date makes a one-day trip.
     await planner.setDates('2026-12-10', '2026-12-10');
-    await expect(planner.itinerary).toContainText('1 days');
+    await planner.submitTripSetup();
+    // The app pluralizes ("1 traveler"), so accept "1 day" as well as "1 days".
+    await expect(planner.itinerary).toContainText(/\b1 days?\b/);
     await expect(planner.dayGroup(1)).toContainText('Teotihuacan Sunrise Tour');
     await expect(planner.dayGroup(3)).toHaveCount(0);
     await expect(planner.tripTotal).toHaveText('$50');

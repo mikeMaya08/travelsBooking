@@ -62,7 +62,7 @@ test.describe('Catalog sorting and searching', () => {
     await planner.clearSearch();
     await expect(planner.cardTitles).toHaveCount(2);
     // The added item stays added while the other one is still available.
-    await expect(planner.addButton('Tacos at El Califa')).toBeDisabled();
+    await expect(planner.addedButton('Tacos at El Califa')).toBeVisible();
     await expect(planner.addButton('Dinner at Pujol')).toBeEnabled();
   });
 });

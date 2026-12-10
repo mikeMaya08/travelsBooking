@@ -5,6 +5,8 @@ test.describe('Group trip and empty catalog searches', () => {
   test('empty search shows a message, clearing it restores the catalog and the user can still add an item', async ({ page }) => {
     const planner = new TripPlannerPage(page);
     await planner.open();
+    // Trip details are not prefilled: set them to unlock the catalog.
+    await planner.startTrip({ travelers: 1 });
 
     // Hotels is the default category; a term that matches nothing leaves the catalog empty.
     await planner.search('zzzz-no-such-hotel');
@@ -37,7 +39,9 @@ test.describe('Group trip and empty catalog searches', () => {
     // The traveler count is capped at 10.
     await planner.setTravelers(99);
     await expect(planner.travelersInput).toHaveValue('10');
-    await planner.setTravelers(3);
+
+    // Trip details are not prefilled: set destination, dates and 3 travelers, then start planning.
+    await planner.startTrip({ travelers: 3 });
     await expect(planner.itinerary).toContainText('3 travelers');
 
     // Hotel is flat ($210); flight ($145 x 3) and tour ($36 x 3) are per person.
@@ -54,6 +58,7 @@ test.describe('Group trip and empty catalog searches', () => {
     await planner.goToCheckout();
     await expect(planner.payButton).toHaveText('Pay $753');
     await planner.fillTravelerDetails('Ana Torres', 'ana@example.com');
+    await planner.fillCardDetails();
     await planner.pay();
 
     await expect(planner.confirmation).toContainText('Trip confirmed! 3 bookings for $753');

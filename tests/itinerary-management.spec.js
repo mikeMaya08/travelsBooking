@@ -40,7 +40,7 @@ test.describe('Itinerary management', () => {
     await planner.addItem('Tours', 'Xochimilco Boat Ride');
     // 210 + 36
     await expect(planner.tripTotal).toHaveText('$246');
-    await expect(planner.addButton('Xochimilco Boat Ride')).toBeDisabled();
+    await expect(planner.addedButton('Xochimilco Boat Ride')).toBeVisible();
 
     await planner.removeItem('Hotel Casa Reforma');
     await expect(planner.itineraryItem('Hotel Casa Reforma')).toHaveCount(0);

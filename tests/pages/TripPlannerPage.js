@@ -15,6 +15,10 @@ export class TripPlannerPage {
     this.expiryInput = page.getByLabel('Expiry');
     this.cvcInput = page.getByLabel('CVC');
     this.payButton = page.getByRole('button', { name: /^Pay/ });
+    this.backToTripButton = page.getByRole('button', { name: /Back to trip/ });
+    // Inline validation messages (rendered with role="alert").
+    this.nameError = page.getByRole('alert').filter({ hasText: 'Enter your full name' });
+    this.emailError = page.getByRole('alert').filter({ hasText: 'Invalid email' });
 
     // Confirmation
     this.confirmation = page.getByRole('status');

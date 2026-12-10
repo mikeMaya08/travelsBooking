@@ -7,6 +7,8 @@ test.describe('Plan and pay a full multi-category trip', () => {
     const traveler = { name: 'Ana Torres', email: 'ana@example.com' };
 
     await planner.open();
+    // Destination, dates and travelers are not prefilled: set them to unlock the catalog.
+    await planner.startTrip({ travelers: 1 });
     await expect(planner.tripTotal).toHaveText('$0');
     await expect(planner.confirmTripButton).toBeDisabled();
 
@@ -31,6 +33,7 @@ test.describe('Plan and pay a full multi-category trip', () => {
 
     // Step 4: fill traveler details and pay.
     await planner.fillTravelerDetails(traveler.name, traveler.email);
+    await planner.fillCardDetails();
     await planner.pay();
 
     // Step 5: confirmation with the booking summary and code.

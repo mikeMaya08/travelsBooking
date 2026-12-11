@@ -52,6 +52,9 @@ export class TripPlannerPage {
     this.cvcError = page.getByRole('alert').filter({ hasText: 'Enter the 3 or 4 digit CVC' });
     this.payError = page.getByTestId('pay-error');
     this.processingButton = page.getByRole('button', { name: 'Processing payment…' });
+
+    // "Day N" headings of the itinerary, in display order (only days with items are rendered).
+    this.dayHeadings = this.itinerary.locator('.day').getByRole('heading', { level: 4 });
   }
 
   // Options of the "Day for <item>" selector in the itinerary (one per trip day).

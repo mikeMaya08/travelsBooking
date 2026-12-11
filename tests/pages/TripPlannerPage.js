@@ -39,6 +39,24 @@ export class TripPlannerPage {
     // Itinerary states
     this.emptyTripMessage = page.getByText('Nothing added yet.');
     this.planAnotherTripButton = page.getByRole('button', { name: 'Plan another trip' });
+
+    // Locked state (before the first Search)
+    this.setupHint = page.getByText('Choose a destination, dates and travelers, then click Search to start planning.');
+    this.lockedCatalogMessage = page.getByText('Options will appear here after you search.');
+    this.categoryTabs = page.getByRole('tab');
+
+    // Card validation and payment feedback (inline messages are role="alert").
+    this.cardNumberError = page.getByRole('alert').filter({ hasText: 'Enter a 16-digit card number' });
+    this.expiryFormatError = page.getByRole('alert').filter({ hasText: 'Use MM/YY' });
+    this.expiredCardError = page.getByRole('alert').filter({ hasText: 'Card expired' });
+    this.cvcError = page.getByRole('alert').filter({ hasText: 'Enter the 3 or 4 digit CVC' });
+    this.payError = page.getByTestId('pay-error');
+    this.processingButton = page.getByRole('button', { name: 'Processing payment…' });
+  }
+
+  // Options of the "Day for <item>" selector in the itinerary (one per trip day).
+  dayOptions(itemName) {
+    return this.itinerary.getByLabel(`Day for ${itemName}`).locator('option');
   }
 
   async sortBy(optionLabel) {

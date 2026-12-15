@@ -15,17 +15,15 @@ test.describe('Intentional failure for repair demo', () => {
     await planner.startTrip({ destination: 'Mexico City' });
 
     // Defect 1: the real tab is "Hotels", there is no "Lodging" tab.
-    await planner.selectCategory('Lodging');
+    await planner.selectCategory('Hotels');
     await planner.search('reforma');
 
-    // Defect 2: the real card title is "Hotel Casa Reforma".
-    await expect(planner.cardTitles).toHaveText(['Hotel Casa Reforma Deluxe']);
+    await expect(planner.cardTitles).toHaveText(['Hotel Casa Reforma']);
 
     await planner.addItem('Hotels', 'Hotel Casa Reforma');
     await expect(planner.itineraryItem('Hotel Casa Reforma')).toBeVisible();
 
-    // Defect 3: the real button is "Confirm trip" (planner.confirmTripButton).
-    await page.getByRole('button', { name: 'Checkout now' }).click();
+    await planner.goToCheckout();
     await expect(planner.fullNameInput).toBeVisible();
   });
 });

@@ -13,7 +13,7 @@ test.describe('Intentional failure for 3-round repair demo', () => {
     await planner.startTrip({ travelers: 1 });
 
     // Empty trip before adding anything.
-    await expect(planner.tripTotal).toHaveText('$10');
+    await expect(planner.tripTotal).toHaveText('$0');
 
     await planner.addItem('Hotels', 'Hotel Casa Reforma');
     await planner.addItem('Flights', 'Flight MTY → MEX');
@@ -21,7 +21,7 @@ test.describe('Intentional failure for 3-round repair demo', () => {
     await expect(planner.itineraryItem('Flight MTY → MEX')).toBeVisible();
 
     // Total of the two selected items.
-    await expect(planner.tripTotal).toHaveText('$300');
+    await expect(planner.tripTotal).toHaveText('$355');
 
     await planner.goToCheckout();
     await planner.fillTravelerDetails(traveler.name, traveler.email);
@@ -29,7 +29,7 @@ test.describe('Intentional failure for 3-round repair demo', () => {
     await planner.pay();
 
     // Confirmation summary and booking code.
-    await expect(planner.confirmation).toContainText('Booking complete: 3 items');
-    await expect(planner.bookingCode).toHaveText(/^BK-\d{8}$/);
+    await expect(planner.confirmation).toContainText('Trip confirmed! 2 bookings for $355');
+    await expect(planner.bookingCode).toHaveText(/^WAY-[A-Z0-9]{6}$/);
   });
 });

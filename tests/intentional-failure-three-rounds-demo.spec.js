@@ -21,7 +21,7 @@ test.describe('Intentional failure for 3-round repair demo', () => {
     await expect(planner.itineraryItem('Flight MTY → MEX')).toBeVisible();
 
     // Total of the two selected items.
-    await expect(planner.tripTotal).toHaveText('$300');
+    await expect(planner.tripTotal).toHaveText('$355');
 
     await planner.goToCheckout();
     await planner.fillTravelerDetails(traveler.name, traveler.email);

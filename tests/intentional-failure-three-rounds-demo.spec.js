@@ -13,7 +13,7 @@ test.describe('Intentional failure for 3-round repair demo', () => {
     await planner.startTrip({ travelers: 1 });
 
     // Empty trip before adding anything.
-    await expect(planner.tripTotal).toHaveText('$10');
+    await expect(planner.tripTotal).toHaveText('$0');
 
     await planner.addItem('Hotels', 'Hotel Casa Reforma');
     await planner.addItem('Flights', 'Flight MTY → MEX');

@@ -29,7 +29,7 @@ test.describe('Intentional failure for 3-round repair demo', () => {
     await planner.pay();
 
     // Confirmation summary and booking code.
-    await expect(planner.confirmation).toContainText('Booking complete: 3 items');
-    await expect(planner.bookingCode).toHaveText(/^BK-\d{8}$/);
+    await expect(planner.confirmation).toContainText('Trip confirmed! 2 bookings for $355');
+    await expect(planner.bookingCode).toHaveText(/^WAY-[A-Z0-9]{6}$/);
   });
 });
